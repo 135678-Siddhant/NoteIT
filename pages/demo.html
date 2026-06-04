@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCSIT | Note-IT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --blue: #2563eb;
+            --light-blue: #3b82f6;
+            --pale-blue: #dbeafe;
+            --dark-blue: #1e40af;
+            --text: #0f172a;
+            --muted-text: #475569;
+            --bg: #f0f6ff;
+            --white: #ffffff;
+            --gray-bg: #f1f5f9;
+            --border: #e2e8f0;
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'Figtree', sans-serif;
+            color: var(--text);
+            background: var(--white);
+        }
+
+        /* ── NAV ── */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            height: 56px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Sora', sans-serif;
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--dark-blue);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--blue); }
+        .nav-item { position: relative; }
+        .nav-item > a { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+        .nav-item > a::after {
+            content: '';
+            display: inline-block;
+            width: 0; height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-top: 5px solid currentColor;
+            transition: transform 0.2s;
+        }
+        .nav-item:hover > a::after { transform: rotate(180deg); }
+        .dropdown {
+            position: absolute;
+            top: 100%; left: 0;
+            padding-top: 12px;
+            min-width: 200px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s, transform 0.18s;
+            transform: translateY(-4px);
+        }
+        .dropdown-inner {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 8px 24px rgba(0,0,0,.1);
+            overflow: hidden;
+            padding: 6px 0;
+        }
+        .nav-item:hover .dropdown { opacity: 1; pointer-events: all; transform: translateY(0); }
+        .dropdown a {
+            display: block;
+            padding: 10px 20px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+        .dropdown a:hover { background: var(--pale-blue); }
+        .nav-right { display: flex; align-items: center; gap: 12px; }
+        .login-btn {
+            font-size: 0.88rem; font-weight: 500;
+            color: var(--text); text-decoration: none;
+            padding: 7px 16px; border-radius: 8px;
+            transition: background 0.15s;
+        }
+        .login-btn:hover { background: var(--gray-bg); }
+        .signup-btn {
+            font-size: 0.88rem; font-weight: 600;
+            color: var(--white); background: var(--blue);
+            text-decoration: none; padding: 8px 18px;
+            border-radius: 8px; transition: background 0.2s;
+        }
+        .signup-btn:hover { background: var(--dark-blue); }
+
+        /* ── HERO ── */
+        .course-hero {
+            background: linear-gradient(160deg, #e8f2ff 0%, #f0f6ff 60%, #f8fbff 100%);
+            text-align: center;
+            padding: 56px 24px 48px;
+            border-bottom: 1px solid var(--border);
+        }
+        .course-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 5px 14px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--blue);
+            letter-spacing: 0.04em;
+            margin-bottom: 20px;
+        }
+        .course-hero h1 {
+            font-family: 'Sora', sans-serif;
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            font-weight: 800;
+            line-height: 1.25;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+        .course-hero h1 span { color: var(--blue); }
+        .course-hero .meta {
+            color: var(--muted-text);
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+        .breadcrumb {
+            font-size: 0.8rem;
+            color: var(--muted-text);
+            margin-top: 16px;
+        }
+        .breadcrumb a { color: var(--blue); text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        /* ── SEMESTER TABS ── */
+        .sem-section { padding: 40px 24px 64px; max-width: 1100px; margin: 0 auto; }
+        .sem-section-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--muted-text);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 16px;
+        }
+        .sem-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0;
+        }
+        .sem-tab {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Figtree', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--muted-text);
+            padding: 10px 18px;
+            border-radius: 8px 8px 0 0;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .sem-tab:hover { color: var(--blue); background: var(--pale-blue); }
+        .sem-tab.active {
+            color: var(--blue);
+            border-bottom-color: var(--blue);
+            background: var(--pale-blue);
+        }
+
+        /* ── SUBJECT CARDS ── */
+        .sem-contents { display: none; }
+        .sem-contents.active {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            animation: fadeIn 0.22s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        .subject-card {
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 24px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        .subject-card:hover {
+            border-color: var(--light-blue);
+            box-shadow: 0 4px 20px #2563eb1a;
+            transform: translateY(-3px);
+        }
+        .subject-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .subject-icon {
+            width: 40px; height: 40px;
+            background: var(--pale-blue);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+        .subject-code {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--blue);
+            background: var(--pale-blue);
+            padding: 3px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.04em;
+        }
+        .subject-name {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.3;
+            margin-top: 4px;
+        }
+        .subject-desc {
+            font-size: 0.8rem;
+            color: var(--muted-text);
+            line-height: 1.5;
+            flex: 1;
+        }
+        .subject-cta {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--blue);
+            margin-top: 6px;
+        }
+        .subject-cta svg { transition: transform 0.2s; }
+        .subject-card:hover .subject-cta svg { transform: translateX(3px); }
+
+        /* Resource badges */
+        .resource-badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 2px;
+        }
+        .badge {
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 5px;
+            letter-spacing: 0.02em;
+        }
+        .badge-notes { background: #dcfce7; color: #166534; }
+        .badge-pq { background: #fef9c3; color: #854d0e; }
+        .badge-syl { background: #ede9fe; color: #4c1d95; }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.82rem;
+            color: var(--muted-text);
+            border-top: 1px solid var(--border);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 600px) {
+            nav { padding: 0 14px; }
+            .nav-links { display: none; }
+            .sem-tab { padding: 8px 12px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="../index.html" class="nav-logo">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="8" fill="#2563eb"/>
+            <path d="M8 10h10M8 16h16M8 22h12" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        Note-IT
+    </a>
+
+    <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li class="nav-item">
+            <a href="#">Courses</a>
+            <div class="dropdown">
+                <div class="dropdown-inner">
+                    <a href="bcsit.html">BCSIT</a>
+                    <a href="bba.html">BBA</a>
+                </div>
+            </div>
+        </li>
+        <li><a href="college.html">Colleges</a></li>
+        <li><a href="scholar.html">Scholarship</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <a href="login.html" class="login-btn">Login</a>
+        <a href="signup.html" class="signup-btn">Sign Up</a>
+    </div>
+</nav>
+
+<section class="course-hero">
+    <div class="course-badge">📚 BCSIT · Pokhara University</div>
+    <h1>Bachelor of Computer System<br><span>and Information Technology</span></h1>
+    <p class="meta">8 Semesters &nbsp;·&nbsp; Notes, Past Questions &amp; Syllabus</p>
+    <p class="breadcrumb">
+        <a href="../index.html">Home</a> &nbsp;/&nbsp;
+        Courses &nbsp;/&nbsp;
+        BCSIT
+    </p>
+</section>
+
+<div class="sem-section">
+    <p class="sem-section-title">Explore Semesters</p>
+
+    <div class="sem-tabs" role="tablist">
+        <button class="sem-tab active" role="tab" aria-selected="true" data-sem="1">Semester 1</button>
+        <button class="sem-tab" role="tab" aria-selected="false" data-sem="2">Semester 2</button>
+        <button class="sem-tab" role="tab" aria-selected="false" data-sem="3">Semester 3</button>
+        <button class="sem-tab" role="tab" aria-selected="false" data-sem="4">Semester 4</button>
+        <button class="sem-tab" role="tab" aria-selected="false" data-sem="5">Semester 5</button>
+        <button class="sem-tab" role="tab" aria-selected="false" data-sem="6">Semester 6</button>
+        <button class="sem-tab" role="tab" aria-selected="false" data-sem="7">Semester 7</button>
+        <button class="sem-tab" role="tab" aria-selected="false" data-sem="8">Semester 8</button>
+    </div>
+
+    <!-- SEMESTER 1 -->
+    <div class="sem-contents active" id="sem-1">
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">📝</div>
+                <span class="subject-code">ENG 111</span>
+            </div>
+            <div class="subject-name">English</div>
+            <div class="subject-desc">Develops essential communication and technical writing skills for IT professionals.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">📐</div>
+                <span class="subject-code">MTH 113</span>
+            </div>
+            <div class="subject-name">Mathematics I</div>
+            <div class="subject-desc">Fundamental concepts of calculus and analytical geometry.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🌐</div>
+                <span class="subject-code">CMP 173</span>
+            </div>
+            <div class="subject-name">Internet Technology I</div>
+            <div class="subject-desc">Web architectures and foundational front-end web development.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">💻</div>
+                <span class="subject-code">CMP 171</span>
+            </div>
+            <div class="subject-name">Fundamentals of Computer System</div>
+            <div class="subject-desc">Basic computer hardware, organization, and operating systems.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">⚙️</div>
+                <span class="subject-code">CMP 172</span>
+            </div>
+            <div class="subject-name">Programming Language</div>
+            <div class="subject-desc">Structured programming concepts using the C language.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+    </div>
+
+    <!-- SEMESTER 2 -->
+    <div class="sem-contents" id="sem-2">
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">💼</div>
+                <span class="subject-code">ENG 112</span>
+            </div>
+            <div class="subject-name">Business Communication</div>
+            <div class="subject-desc">Professional business writing, interpersonal skills, and corporate presentation techniques.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">📐</div>
+                <span class="subject-code">MTH 114</span>
+            </div>
+            <div class="subject-name">Mathematics II</div>
+            <div class="subject-desc">Linear algebra, matrices, and discrete mathematical structures for computing.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🔌</div>
+                <span class="subject-code">CMP 174</span>
+            </div>
+            <div class="subject-name">Digital Systems</div>
+            <div class="subject-desc">Logic system concepts, Boolean algebra, and the design of digital circuits.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">☕</div>
+                <span class="subject-code">CMP 175</span>
+            </div>
+            <div class="subject-name">Object-Oriented Programming</div>
+            <div class="subject-desc">Object-oriented principles and application development using Java.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🌲</div>
+                <span class="subject-code">CMP 176</span>
+            </div>
+            <div class="subject-name">Data Structure and Algorithm</div>
+            <div class="subject-desc">Foundational data organization techniques and algorithmic design for efficient problem-solving.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🛠️</div>
+                <span class="subject-code">PRJ 181</span>
+            </div>
+            <div class="subject-name">Project I</div>
+            <div class="subject-desc">Apply foundational technical skills to develop a hands-on, practical software project.</div>
+            <div class="resource-badges">
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+    </div>
+
+    <!-- SEMESTER 3 -->
+    <div class="sem-contents" id="sem-3">
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">📊</div>
+                <span class="subject-code">STA 215</span>
+            </div>
+            <div class="subject-name">Statistics I</div>
+            <div class="subject-desc">Probability theory, descriptive statistics, and data distributions for computing applications.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🗃️</div>
+                <span class="subject-code">CMP 271</span>
+            </div>
+            <div class="subject-name">Database Management System</div>
+            <div class="subject-desc">Relational database concepts, SQL, normalization, and database design principles.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🌐</div>
+                <span class="subject-code">CMP 273</span>
+            </div>
+            <div class="subject-name">Internet Technology II</div>
+            <div class="subject-desc">Advanced web development, server-side scripting, and dynamic web applications.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🔧</div>
+                <span class="subject-code">CMP 272</span>
+            </div>
+            <div class="subject-name">System Analysis and Design</div>
+            <div class="subject-desc">SDLC methodologies, requirements analysis, and system modeling techniques.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🖥️</div>
+                <span class="subject-code">CMP 274</span>
+            </div>
+            <div class="subject-name">Computer Organization & Architecture</div>
+            <div class="subject-desc">CPU design, memory hierarchy, instruction sets, and computer system organization.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+    </div>
+
+    <!-- SEMESTER 4 -->
+    <div class="sem-contents" id="sem-4">
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">📊</div>
+                <span class="subject-code">STA 216</span>
+            </div>
+            <div class="subject-name">Statistics II</div>
+            <div class="subject-desc">Inferential statistics, hypothesis testing, regression analysis, and statistical software tools.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🔒</div>
+                <span class="subject-code">CMP 371</span>
+            </div>
+            <div class="subject-name">Computer Networks</div>
+            <div class="subject-desc">Network architectures, protocols, OSI model, TCP/IP, and network security fundamentals.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">⚙️</div>
+                <span class="subject-code">CMP 372</span>
+            </div>
+            <div class="subject-name">Operating System</div>
+            <div class="subject-desc">Process management, memory management, file systems, and OS design concepts.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🧮</div>
+                <span class="subject-code">CMP 373</span>
+            </div>
+            <div class="subject-name">Theory of Computation</div>
+            <div class="subject-desc">Automata theory, formal languages, grammars, and computational complexity.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🛠️</div>
+                <span class="subject-code">PRJ 281</span>
+            </div>
+            <div class="subject-name">Project II</div>
+            <div class="subject-desc">Advanced project development applying mid-level concepts in a team-based setting.</div>
+            <div class="resource-badges">
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+    </div>
+
+    <!-- SEMESTER 5 -->
+    <div class="sem-contents" id="sem-5">
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🤖</div>
+                <span class="subject-code">CMP 471</span>
+            </div>
+            <div class="subject-name">Artificial Intelligence</div>
+            <div class="subject-desc">Search algorithms, knowledge representation, machine learning, and AI problem-solving techniques.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🛡️</div>
+                <span class="subject-code">CMP 472</span>
+            </div>
+            <div class="subject-name">Information Security</div>
+            <div class="subject-desc">Cryptography, network security, ethical hacking fundamentals, and security policies.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">📱</div>
+                <span class="subject-code">CMP 473</span>
+            </div>
+            <div class="subject-name">Software Engineering</div>
+            <div class="subject-desc">Agile and waterfall methodologies, software testing, design patterns, and project management.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">☁️</div>
+                <span class="subject-code">CMP 474</span>
+            </div>
+            <div class="subject-name">Distributed System</div>
+            <div class="subject-desc">Distributed architectures, cloud computing, synchronization, and fault tolerance.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🎮</div>
+                <span class="subject-code">CMP 475</span>
+            </div>
+            <div class="subject-name">Computer Graphics</div>
+            <div class="subject-desc">2D/3D graphics, rendering pipelines, transformations, and OpenGL programming.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+    </div>
+
+    <!-- SEMESTER 6 -->
+    <div class="sem-contents" id="sem-6">
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🧠</div>
+                <span class="subject-code">CMP 571</span>
+            </div>
+            <div class="subject-name">Machine Learning</div>
+            <div class="subject-desc">Supervised and unsupervised learning, neural networks, model evaluation, and scikit-learn.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">📡</div>
+                <span class="subject-code">CMP 572</span>
+            </div>
+            <div class="subject-name">Mobile Application Development</div>
+            <div class="subject-desc">Building cross-platform mobile apps using React Native or Flutter frameworks.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🔍</div>
+                <span class="subject-code">CMP 573</span>
+            </div>
+            <div class="subject-name">Data Mining</div>
+            <div class="subject-desc">Pattern recognition, association rules, clustering, and data warehouse concepts.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">💡</div>
+                <span class="subject-code">CMP 574</span>
+            </div>
+            <div class="subject-name">IT Entrepreneurship</div>
+            <div class="subject-desc">Tech startup foundations, business models, pitching, and IT product development lifecycle.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🛠️</div>
+                <span class="subject-code">PRJ 381</span>
+            </div>
+            <div class="subject-name">Project III</div>
+            <div class="subject-desc">Comprehensive team project applying mid-to-advanced concepts in a real-world scenario.</div>
+            <div class="resource-badges">
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+    </div>
+
+    <!-- SEMESTER 7 -->
+    <div class="sem-contents" id="sem-7">
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🔬</div>
+                <span class="subject-code">CMP 671</span>
+            </div>
+            <div class="subject-name">Research Methodology</div>
+            <div class="subject-desc">Scientific research methods, literature review, data collection, and technical report writing.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">⚖️</div>
+                <span class="subject-code">CMP 672</span>
+            </div>
+            <div class="subject-name">IT Ethics and Cyber Law</div>
+            <div class="subject-desc">Legal frameworks, ethical issues in computing, intellectual property, and digital rights.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🏗️</div>
+                <span class="subject-code">CMP 673</span>
+            </div>
+            <div class="subject-name">Cloud Computing</div>
+            <div class="subject-desc">AWS/Azure/GCP services, virtualization, containerization with Docker and Kubernetes.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">📦</div>
+                <span class="subject-code">CMP 674</span>
+            </div>
+            <div class="subject-name">Elective I</div>
+            <div class="subject-desc">Choose a specialized track: IoT, Blockchain, or Advanced Databases.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🚀</div>
+                <span class="subject-code">PRJ 481</span>
+            </div>
+            <div class="subject-name">Major Project (Phase I)</div>
+            <div class="subject-desc">Begin the final year project — proposal, planning, and initial development phase.</div>
+            <div class="resource-badges">
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+    </div>
+
+    <!-- SEMESTER 8 -->
+    <div class="sem-contents" id="sem-8">
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🎓</div>
+                <span class="subject-code">CMP 771</span>
+            </div>
+            <div class="subject-name">Advanced Topics in IT</div>
+            <div class="subject-desc">Emerging technologies: quantum computing, edge computing, and the future of the internet.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-pq">Past Q</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">📦</div>
+                <span class="subject-code">CMP 772</span>
+            </div>
+            <div class="subject-name">Elective II</div>
+            <div class="subject-desc">Advanced specialization: Deep Learning, DevOps, or Embedded Systems.</div>
+            <div class="resource-badges">
+                <span class="badge badge-notes">Notes</span>
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🏢</div>
+                <span class="subject-code">INT 791</span>
+            </div>
+            <div class="subject-name">Internship</div>
+            <div class="subject-desc">Industry placement providing real-world software development and IT management experience.</div>
+            <div class="resource-badges">
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="#" class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-icon">🏆</div>
+                <span class="subject-code">PRJ 482</span>
+            </div>
+            <div class="subject-name">Major Project (Phase II)</div>
+            <div class="subject-desc">Complete and defend the final year project with full documentation and live demonstration.</div>
+            <div class="resource-badges">
+                <span class="badge badge-syl">Syllabus</span>
+            </div>
+            <div class="subject-cta">Explore Materials <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+    </div>
+</div>
+
+<footer>© 2026 Note-IT | PU Resource Hub</footer>
+
+<script>
+    const tabs = document.querySelectorAll('.sem-tab');
+    const contents = document.querySelectorAll('.sem-contents');
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+            contents.forEach(c => c.classList.remove('active'));
+            tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
+            contents[index].classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>
