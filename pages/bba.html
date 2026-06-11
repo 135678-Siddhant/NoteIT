@@ -6,22 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BBA | PU</title>
     <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="../style/semesters.css">
 </head>
 
 <body>
     <nav>
-        <a href="../index.html" class="nav-logo">
-            <img src="../assets/logo.svg" alt="Note-IT logo" width="75" height="75"><span>Note-IT</span>
+        <a href="../index.html" class="NIT-logo">
+            <img src="../assets/logo.svg" alt="" height="75" width="75"><span>Note-IT</span>
         </a>
 
-        <ul class="nav-links">
+        <ul class="pages">
             <li><a href="../index.html">Home</a></li>
-            <li class="nav-item">
-                <a href="#">Courses</a>
+            <li class="page">
+                <a href="#">Courses <img src="../assets/sort-up.svg" alt="" height="10" width="10"></a>
                 <div class="dropdown">
-                    <div class="dropdown-inner">
+                    <div class="dropdown-items">
                         <a href="bcsit.html">BCSIT</a>
-                        <a href="#bba.html">BBA</a>
+                        <a href="bba.html">BBA</a>
                     </div>
                 </div>
             </li>
@@ -29,14 +30,13 @@
             <li><a href="scholar.html">Scholarship</a></li>
         </ul>
 
-        <div class="nav-right">
-            <a href="login.html" class="login-btn">Login</a>
+        <div class="login-signup-btn">
+            <a href="html" class="login-btn">Login</a>
             <a href="signup.html" class="signup-btn">Sign Up</a>
         </div>
     </nav>
 
     <section class="course-hero">
-        <div class="course-badge">+ BBA &nbsp|&nbsp Pokhara University</div>
         <h1>Bachelor of Business<br>Administration</h1>
         <p class="meta">8 Semesters | Notes, Past Questions & Syllabus</p>
         <p class="breadcrumb"><a href="../index.html">Home</a> / Courses / BBA</p>
@@ -45,20 +45,20 @@
     <div class="sem-section">
         <p class="sem-section-title">Explore Semesters</p>
 
-        <div class="sem-tabs" role="tablist">
-            <button class="sem-tab active" role="tab" aria-selected="true" data-sem="1">Semester 1</button>
-            <button class="sem-tab" role="tab" aria-selected="false" data-sem="2">Semester 2</button>
-            <button class="sem-tab" role="tab" aria-selected="false" data-sem="3">Semester 3</button>
-            <button class="sem-tab" role="tab" aria-selected="false" data-sem="4">Semester 4</button>
-            <button class="sem-tab" role="tab" aria-selected="false" data-sem="5">Semester 5</button>
-            <button class="sem-tab" role="tab" aria-selected="false" data-sem="6">Semester 6</button>
-            <button class="sem-tab" role="tab" aria-selected="false" data-sem="7">Semester 7</button>
-            <button class="sem-tab" role="tab" aria-selected="false" data-sem="8">Semester 8</button>
+        <div class="sem-btns">
+            <button class="sem-btn on" id="sem1-btn">Semester 1</button>
+            <button class="sem-btn" id="sem2-btn">Semester 2</button>
+            <button class="sem-btn" id="sem3-btn">Semester 3</button>
+            <button class="sem-btn" id="sem4-btn">Semester 4</button>
+            <button class="sem-btn" id="sem5-btn">Semester 5</button>
+            <button class="sem-btn" id="sem6-btn">Semester 6</button>
+            <button class="sem-btn" id="sem7-btn">Semester 7</button>
+            <button class="sem-btn" id="sem8-btn">Semester 8</button>
         </div>
 
 
         <!-- Semester 1 -->
-        <div class="sem-contents active" id="sem-1">
+        <div class="sem-contents on" id="sem-1">
             <a href="bba-sems/sem1/english.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/english.svg" alt="english"></div>
@@ -69,10 +69,10 @@
 
                 <div class="sub-desc">Foundational English communication, reading, and business writing skills.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -82,7 +82,7 @@
             <a href="bba-sems/sem1/basic-math.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/math.svg" alt="math"></div>
-                    <span class="sub-code">MTH 110</span>
+                    <span class="course-code">MTH 110</span>
                 </div>
 
                 <div class="sub-name">Basic Mathematics</div>
@@ -90,10 +90,10 @@
                 <div class="sub-desc">Fundamental concepts of algebra, calculus, and mathematical applications in
                     business.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -103,7 +103,7 @@
             <a href="bba-sems/sem1/it-for-b.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/it-for-b.svg" alt="IT for Business"></div>
-                    <span class="sub-code">ICT 110</span>
+                    <span class="course-code">ICT 110</span>
                 </div>
 
                 <div class="sub-name">IT for Business</div>
@@ -111,10 +111,10 @@
                 <div class="sub-desc">Core principles of information technology and digital tools in business
                     operations.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -124,7 +124,7 @@
             <a href="bba-sems/sem1/behavioral-science.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/ob.svg" alt="Behavioral Science"></div>
-                    <span class="sub-code">BHS 110</span>
+                    <span class="class-code">BHS 110</span>
                 </div>
 
                 <div class="sub-name">Behavioral Science</div>
@@ -132,10 +132,10 @@
                 <div class="sub-desc">Introduction to psychology, sociology, and human behavior within organizations.
                 </div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -144,7 +144,7 @@
             <a href="bba-sems/sem1/pom.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/pom.svg" alt="Principles of Management"></div>
-                    <span class="sub-code">MGT 111</span>
+                    <span class="course-code">MGT 111</span>
                 </div>
 
                 <div class="sub-name">Principles of Management</div>
@@ -152,10 +152,10 @@
                 <div class="sub-desc">Essential concepts, functions, and practices of modern organizational management.
                 </div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -164,7 +164,7 @@
             <a href="bba-sems/sem1/ssp.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/pracitum.svg" alt="Software-skills"></div>
-                    <span class="sub-code">PRC 110</span>
+                    <span class="course-code">PRC 110</span>
                 </div>
 
                 <div class="sub-name">Software Skills Practicum</div>
@@ -172,8 +172,8 @@
                 <div class="sub-desc">Hands-on training in essential office productivity software and automation tools.
                 </div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -186,7 +186,7 @@
             <a href="bba-sems/sem2/business-com.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/bc.svg" alt="business communication"></div>
-                    <span class="sub-code">BUC 201</span>
+                    <span class="course-code">BUC 201</span>
                 </div>
 
                 <div class="sub-name">Business Communication</div>
@@ -194,10 +194,10 @@
                 <div class="sub-desc">Professional report writing, presentation techniques, and corporate communication
                     skills.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -207,17 +207,17 @@
             <a href="bba-sems/sem2/business-math.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/math.svg" alt="math"></div>
-                    <span class="sub-code">MTH 111</span>
+                    <span class="course-code">MTH 111</span>
                 </div>
 
                 <div class="sub-name">Business Mathematics</div>
 
                 <div class="sub-desc">Matrix algebra, calculus principles, and mathematical business applications.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -227,17 +227,17 @@
             <a href="bba-sems/sem2/intro-to-Micro-eco.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/ae.svg" alt="IT for Business"></div>
-                    <span class="sub-code">ECO 110</span>
+                    <span class="course-code">ECO 110</span>
                 </div>
 
                 <div class="sub-name">Introduction to Micro-economics</div>
 
                 <div class="sub-desc">Consumer demand, market pricing structures, and production cost theories.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -247,7 +247,7 @@
             <a href="bba-sems/sem2/fob.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/pb.svg" alt="fob"></div>
-                    <span class="sub-code">MGT 112</span>
+                    <span class="course-code">MGT 112</span>
                 </div>
 
                 <div class="sub-name">Fundamental of Organizational Behavior</div>
@@ -255,10 +255,10 @@
                 <div class="sub-desc">Individual psychology, workplace group dynamics, and leadership motivation.
                 </div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -267,7 +267,7 @@
             <a href="bba-sems/sem2/fa.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/programming.svg" alt="financial accounting"></div>
-                    <span class="sub-code">ACC 110</span>
+                    <span class="course-code">ACC 110</span>
                 </div>
 
                 <div class="sub-name">Financial Accounting</div>
@@ -275,10 +275,10 @@
                 <div class="sub-desc">Double-entry bookkeeping, financial statement preparation, and ledger analysis.
                 </div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -287,7 +287,7 @@
             <a href="bba-sems/sem2/ssp.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/pracitum.svg" alt="Software-skills"></div>
-                    <span class="sub-code">PRC 111</span>
+                    <span class="course-code">PRC 111</span>
                 </div>
 
                 <div class="sub-name">Soft Skills Practicum</div>
@@ -296,8 +296,8 @@
                     exercises.
                 </div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -305,23 +305,23 @@
         </div>
 
 
-        <!-- Semester 3 -->
+        <!-- Semester 3  -->
         <div class="sem-contents" id="sem-3">
             <a href="bba-sems/sem3/bs.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/stats.svg" alt="business Statistcs"></div>
-                    <span class="sub-code">STT 110</span>
+                    <span class="course-code">STT 110</span>
                 </div>
 
-                <div class="sub-name">Business Statistcs</div>
+                <div class="sub-name">Business Statistics</div>
 
                 <div class="sub-desc">Data collection methods, descriptive statistics, probability distributions, and
                     statistical inference.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -331,7 +331,7 @@
             <a href="bba-sems/sem3/into-to-macro-eco.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/rm.svg" alt="macro-economics"></div>
-                    <span class="sub-code">ECO 111</span>
+                    <span class="course-code">ECO 111</span>
                 </div>
 
                 <div class="sub-name">Introduction to macro-economics</div>
@@ -339,10 +339,10 @@
                 <div class="sub-desc">National income accounting, inflation, unemployment determinants, and monetary and
                     fiscal policies.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -352,7 +352,7 @@
             <a href="bba-sems/sem3/cma.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/it.svg" alt="CaM Accounting"></div>
-                    <span class="sub-code">ACC 111</span>
+                    <span class="course-code">ACC 111</span>
                 </div>
 
                 <div class="sub-name">Cost and Management Accounting</div>
@@ -360,10 +360,10 @@
                 <div class="sub-desc">Cost classification, budgeting techniques, variance analysis, and managerial
                     decision-making frameworks.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -373,7 +373,7 @@
             <a href="bba-sems/sem3/EoF.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/fundamental.svg" alt="EoF"></div>
-                    <span class="sub-code">FIN 110</span>
+                    <span class="course-code">FIN 110</span>
                 </div>
 
                 <div class="sub-name">Essentials of Finance</div>
@@ -382,10 +382,10 @@
                     structures.
                 </div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -394,19 +394,17 @@
             <a href="bba-sems/sem3/PM.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/programming.svg" alt="marketing"></div>
-                    <span class="sub-code">MKT 110</span>
+                    <span class="course-code">MKT 110</span>
                 </div>
 
                 <div class="sub-name">Principles of Marketing</div>
 
-                <div class="sub-desc">Marketing mix frameworks, consumer behavior analysis, market segmentation, and
-                    targeting.
-                </div>
+                <div class="sub-desc">Marketing mix frameworks, consumer behavior analysis, market segmentation, and targeting.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -415,7 +413,7 @@
             <a href="bba-sems/sem2/ssp.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/programming.svg" alt="marketing-practicum"></div>
-                    <span class="sub-code">PRC 112</span>
+                    <span class="course-code">PRC 112</span>
                 </div>
 
                 <div class="sub-name">Digital Marketing Practicum</div>
@@ -424,8 +422,8 @@
                     execution.
                 </div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -438,7 +436,7 @@
             <a href="bba-sems/sem4/dam.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/bc.svg" alt="analysis-modeling"></div>
-                    <span class="sub-code">STT 111</span>
+                    <span class="course-code">STT 111</span>
                 </div>
 
                 <div class="sub-name">Data Analysis and Modeling</div>
@@ -446,10 +444,10 @@
                 <div class="sub-desc">Statistical modeling techniques, regression analysis, and predictive business
                     forecasting methods.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -459,7 +457,7 @@
             <a href="bba-sems/sem4/BaS.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/math.svg" alt="BaS"></div>
-                    <span class="sub-code">MGT 113</span>
+                    <span class="course-code">MGT 113</span>
                 </div>
 
                 <div class="sub-name">Business and Society</div>
@@ -467,10 +465,10 @@
                 <div class="sub-desc">Corporate social responsibility, business ethics, and institutional stakeholder
                     relationship dynamics.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -480,7 +478,7 @@
             <a href="bba-sems/sem4/brm.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/it.svg" alt="brm"></div>
-                    <span class="sub-code">RCH 110</span>
+                    <span class="course-code">RCH 110</span>
                 </div>
 
                 <div class="sub-name">Business Research Methods</div>
@@ -488,10 +486,10 @@
                 <div class="sub-desc">Empirical research design, survey sampling methodologies, and formal business
                     report construction.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -501,7 +499,7 @@
             <a href="bba-sems/sem4/hrm.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/fundamental.svg" alt="hrm"></div>
-                    <span class="sub-code">MGT 114</span>
+                    <span class="course-code">MGT 114</span>
                 </div>
 
                 <div class="sub-name">Human Resource Management</div>
@@ -510,10 +508,10 @@
                     talent retention.
                 </div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -522,7 +520,7 @@
             <a href="bba-sems/sem4/ifm.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/programming.svg" alt="intro-fm"></div>
-                    <span class="sub-code">FIN 111</span>
+                    <span class="course-code">FIN 111</span>
                 </div>
 
                 <div class="sub-name">Introduction to Financial Management</div>
@@ -531,10 +529,10 @@
                     analysis.
                 </div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -543,7 +541,7 @@
             <a href="bba-sems/sem4/aw.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/programming.svg" alt="academic-writing"></div>
-                    <span class="sub-code">PRC 114</span>
+                    <span class="course-code">PRC 114</span>
                 </div>
 
                 <div class="sub-name">Academic Writing</div>
@@ -552,8 +550,8 @@
                     citation styles.
                 </div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -574,10 +572,10 @@
                 <div class="sub-desc">New venture creation, business model design, and commercialization of innovative
                     business ideas.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -595,10 +593,10 @@
                 <div class="sub-desc">Production planning systems, supply chain logistics, and operational quality
                     control methods.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -616,10 +614,10 @@
                 <div class="sub-desc">Enterprise information architecture, data management tools, and strategic digital
                     decision-making.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -638,10 +636,10 @@
                     budgeting.
                 </div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -661,8 +659,8 @@
                     citation styles.
                 </div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -682,10 +680,10 @@
                 <div class="sub-desc">Electronic business frameworks, online commerce strategies, and digital
                     transaction architectures.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -703,10 +701,10 @@
                 <div class="sub-desc">Global market entry strategies, multinational corporation trade, and
                     cross-cultural management frameworks.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -724,8 +722,8 @@
                 <div class="sub-desc">Field-based business research, empirical data analysis, and formal research report
                     defense.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -744,10 +742,10 @@
                     entrepreneurial venture design.
                 </div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -771,10 +769,10 @@
 
                 <div class="sub-desc">Long-term corporate planning, competitive advantage formulation, and strategic policy implementation.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -791,10 +789,10 @@
 
                 <div class="sub-desc">Corporate legal regulations, contract frameworks, mercantile law, and business dispute resolution.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -811,10 +809,10 @@
 
                 <div class="sub-desc">Macro-environmental factors, PESTEL analysis, and the socio-economic impacts on corporate strategy.</div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-notes">Notes</span>
-                    <span class="badge badge-pq">Past Questions</span>
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-notes">Notes</span>
+                    <span class="sub sub-pq">Past Questions</span>
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -832,8 +830,8 @@
                 <div class="sub-desc">Social responsibility field initiatives, local community needs assessment, and civic engagement reporting.
                 </div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
@@ -842,7 +840,7 @@
 
 
         <!-- Semester 8 -->
-         <div class="sem-contents" id="sem-8">
+        <div class="sem-contents" id="sem-8">
             <a href="bba-sems/sem8/internship.html" class="sub-card">
                 <div class="sub-card-top">
                     <div class="sub-icon"><img src="../assets/fundamental.svg" alt="internship"></div>
@@ -854,16 +852,18 @@
                 <div class="sub-desc">Practical corporate training, organizational workspace exposure, and professional internship report defense.
                 </div>
 
-                <div class="resource-badges">
-                    <span class="badge badge-syl">Syllabus</span>
+                <div class="sub-content">
+                    <span class="sub sub-syl">Syllabus</span>
                 </div>
 
                 <div class="sub-cta">Explore Materials -></div>
             </a>
-         </div>
+        </div>
+
+    <footer>© 2026 Note-IT | PU Resource Hub</footer>
 
 
-        <script src="../script/script.js"></script>
+    <script src="../script/semesters.js"></script>
 
 </body>
 
